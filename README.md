@@ -25,7 +25,7 @@ DBA concepts used: roles and privileges (GRANT/REVOKE), least privilege, row-lev
 - PostgreSQL 16
 - `psql` (pgAdmin is optional)
 - A database superuser or owner account (the test script needs to switch to each test role)
-- [TODO: OS you tested on]
+- MAC OS
 
 ## Repository Structure
 
@@ -52,7 +52,7 @@ course-rbac/
    psql -U postgres -c "CREATE DATABASE coursedb;"
    ```
 
-2. Set demo passwords locally before running `03_roles.sql`. **Do not commit real passwords.** The scripts use placeholders such as `CHANGE_ME`; replace them on your own machine only. [TODO: confirm how 03_roles.sql handles passwords.]
+2. Set demo passwords locally before running `03_roles.sql`. **Do not commit real passwords.** The scripts use placeholders such as `CHANGE_ME`; replace them on your own machine only. 
 
 3. Build everything with one command, run from the `sql/` folder:
 
@@ -113,7 +113,7 @@ Connect as each user with `psql -U <user> -d coursedb` (or `SET ROLE <user>;` as
 
 | Member | Modules |
 |---|---|
-| Whitney Afunugo | [TODO: update to match who wrote what, e.g. tables, sample data, roles, private-info view] |
+| Whitney Afunugo | (`01_tables.sql`), (`02_sample data`), (`03_roles, private-info view`)] |
 | Sreya Veeramachaneni | Row-level security (`04_rls.sql`), audit log and trigger (`05_audit.sql`), test script (`06_tests.sql`) |
 | Both | Test cases, README |
 
