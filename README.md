@@ -121,5 +121,6 @@ Connect as each user with `psql -U <user> -d coursedb` (or `SET ROLE <user>;` as
 
 ## Links
 
-- Final report: [TODO]
-- Demo video: [TODO]
+- Final report: https://myunt-my.sharepoint.com/:w:/r/personal/sreyaveeramachaneni_my_unt_edu/Documents/Final%20Project%20Report.docx?d=wd7579ca7357b40c6a0bd7853e684a705&csf=1&web=1&e=6X8aCU
+  
+- Demo video: https://vimeo.com/1251178533?share=copy&fl=sv&fe=ci
