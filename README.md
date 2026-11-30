@@ -52,7 +52,7 @@ course-rbac/
    psql -U postgres -c "CREATE DATABASE coursedb;"
    ```
 
-2. Set demo passwords locally before running `03_roles.sql`. **Do not commit real passwords.** The scripts use placeholders such as `CHANGE_ME`; replace them on your own machine only. 
+2. Login users are created with the placeholder password `CHANGE_ME`. After the build, set real demo passwords locally with `\password <user>` in psql. **Do not commit real passwords.**
 
 3. Build everything with one command, run from the `sql/` folder:
 
@@ -77,10 +77,12 @@ course-rbac/
 
 | Group role | Sample login users | Can do |
 |---|---|---|
-| student_role | [TODO: e.g. stu_alice, stu_bob] | Read own enrollments and grades |
-| ta_role | [TODO: e.g. ta_tom] | Read and grade assigned course; no private student columns |
-| instructor_role | [TODO: e.g. ins_ivy, ins_ian] | Read and grade own courses |
-| admin_role | [TODO: e.g. admin_user] | Everything, including the audit log |
+| student_role | stu_alice, stu_bob, stu_03 to stu_50 | Read own enrollments and grades |
+| ta_role | ta_tom (course 1), ta_tina (course 2) | Read and grade assigned course; no private student columns |
+| instructor_role | ins_ivy (course 1), ins_ian (course 2) | Read and grade own courses; private student info for own course; manage assignments |
+| admin_role | admin_user | Everything, including the audit log |
+
+Instructors inherit every `ta_role` privilege. TAs and instructors read student names through the `school.student_directory` view, which has no private columns. Instructors also get `school.student_private_info` (birth date and phone) for their own course only.
 
 ## Running the Tests
 
@@ -113,7 +115,7 @@ Connect as each user with `psql -U <user> -d coursedb` (or `SET ROLE <user>;` as
 
 | Member | Modules |
 |---|---|
-| Whitney Afunugo | (`01_tables.sql`), (`02_sample data`), (`03_roles, private-info view`)] |
+| Whitney Afunugo | Tables (`01_tables.sql`), sample data (`02_data.sql`), roles, permissions, and private-info views (`03_roles.sql`), `run_all.sql` |
 | Sreya Veeramachaneni | Row-level security (`04_rls.sql`), audit log and trigger (`05_audit.sql`), test script (`06_tests.sql`) |
 | Both | Test cases, README |
 
